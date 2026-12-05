@@ -156,7 +156,7 @@ def test_publishes_real_160_hour_ip_certificate(harness, certificate, openssl):
 
 
 def test_publishes_a_valid_dns_certificate_for_hysteria_sni(harness, certificate):
-    module, root, sync, _ = harness()
+    _, root, sync, _ = harness()
     source = certificate(host=TLS_NAME, san='DNS')
 
     result = sync(source, host=TLS_NAME)

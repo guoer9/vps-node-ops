@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
-def test_node_target(tmp_path):
+def node_target_config(tmp_path):
     identity_file = tmp_path / 'test-node-key'
     identity_file.touch()
     return {
@@ -40,9 +40,9 @@ def load_source(name, relative_path):
 
 
 @pytest.fixture
-def target_path(tmp_path, test_node_target):
+def target_path(tmp_path, node_target_config):
     path = tmp_path / 'node-target.json'
-    path.write_text(json.dumps(test_node_target))
+    path.write_text(json.dumps(node_target_config))
     return path
 
 
@@ -52,32 +52,32 @@ def target_loader():
 
 
 def test_loader_preserves_configured_node_and_access_settings(
-    target_loader, target_path, test_node_target,
+    target_loader, target_path, node_target_config,
 ):
-    assert target_loader.load_node_target(target_path) == test_node_target
+    assert target_loader.load_node_target(target_path) == node_target_config
 
 
 def test_runtime_target_projection_excludes_local_access_configuration(
-    target_loader, target_path, test_node_target,
+    target_loader, target_path, node_target_config,
 ):
     target = target_loader.load_node_target(target_path)
 
     assert target_loader.runtime_node_config(target) == {
-        'schema_version': test_node_target['schema_version'],
-        'node': test_node_target['node'],
+        'schema_version': node_target_config['schema_version'],
+        'node': node_target_config['node'],
     }
 
 
-def test_target_loader_rejects_invalid_public_ip(target_loader, target_path, test_node_target):
-    test_node_target['node']['ipv4'] = '999.999.999.999'
-    target_path.write_text(json.dumps(test_node_target))
+def test_target_loader_rejects_invalid_public_ip(target_loader, target_path, node_target_config):
+    node_target_config['node']['ipv4'] = '999.999.999.999'
+    target_path.write_text(json.dumps(node_target_config))
 
     with pytest.raises(ValueError, match='IPv4'):
         target_loader.load_node_target(target_path)
 
 
 def test_server_tools_use_the_shared_ipv4_and_stable_certificate_path(
-    monkeypatch, target_path, test_node_target,
+    monkeypatch, target_path, node_target_config,
 ):
     monkeypatch.setenv('VPS_NODE_TARGET_CONFIG', str(target_path))
 
@@ -86,6 +86,6 @@ def test_server_tools_use_the_shared_ipv4_and_stable_certificate_path(
     refresh = load_source('refresh_cert_target_test', 'panel/refresh-cert.py')
     hysteria_unit = (ROOT / 'panel' / 'vps-hysteria.service').read_text()
 
-    assert node.HOST == probe.SERVER == refresh.HOST == test_node_target['node']['ipv4']
+    assert node.HOST == probe.SERVER == refresh.HOST == node_target_config['node']['ipv4']
     assert '/var/lib/vps-node/tls/current/tls.crt' in hysteria_unit
     assert '/var/lib/vps-node/tls/current/tls.key' in hysteria_unit

@@ -228,7 +228,7 @@ def test_combined_wss_and_xhttp_reality_stage_builds_two_inbounds(sandbox, tmp_p
     monkeypatch.setattr(node, 'validate_xray', lambda _binary, _config: None)
     keypair = reality_keypair()
     reality_file = tmp_path / 'reality.json'
-    reality_sni = 'www.apple.com'
+    reality_sni = 'reality.example.test'
     reality_file.write_text(json.dumps({
         **keypair,
         'shortId': 'abcd1234',
@@ -310,7 +310,8 @@ def test_four_protocol_stage_pins_hysteria_and_advertises_validated_tls_name(
     keypair = reality_keypair()
     reality_file = tmp_path / 'reality.json'
     reality_sni = 'reality.example.test'
-    monkeypatch.setattr(node, 'DEFAULT_HYSTERIA_TLS_NAME', reality_sni)
+    hysteria_tls_name = 'hysteria.example.test'
+    monkeypatch.setattr(node, 'DEFAULT_HYSTERIA_TLS_NAME', hysteria_tls_name)
     reality_file.write_text(json.dumps({
         **keypair,
         'shortId': 'abcd1234',
@@ -338,9 +339,10 @@ def test_four_protocol_stage_pins_hysteria_and_advertises_validated_tls_name(
         'xhttp', 'vision',
     ]
     assert candidate['hysteria']['version'] == 'app/v2.14.0'
-    assert candidate['hysteria']['tls_name'] == reality_sni
+    assert all(endpoint['sni'] == reality_sni for endpoint in candidate['vless_endpoints'])
+    assert candidate['hysteria']['tls_name'] == hysteria_tls_name
     assert candidate['hysteria']['public_ports'] == list(range(28443, 28453))
-    assert f'Environment="VPS_GUEST_HYSTERIA_SNI={reality_sni}"' in guest_unit
+    assert f'Environment="VPS_GUEST_HYSTERIA_SNI={hysteria_tls_name}"' in guest_unit
     assert 'Environment="VPS_GUEST_HYSTERIA_PUBLIC_PORTS=28443-28452"' in guest_unit
     assert 'Environment="VPS_GUEST_QUIC_ENABLED=1"' in guest_unit
     assert hysteria_runtime['trafficStats']['listen'].startswith('127.0.0.1:')

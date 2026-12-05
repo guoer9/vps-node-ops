@@ -27,6 +27,16 @@ uv run --locked pytest -q
 
 首次部署前，请先阅读 `ops/bootstrap.py`、`ops/package.py` 和 `ops/node.py`，了解初始化、发布打包和节点控制流程。
 
+## 本地构建发布包
+
+在克隆后的仓库根目录运行以下命令。打包器从当前 Git 提交读取部署源码，输出压缩包、SHA-256 校验值和文件清单。
+
+```sh
+uv run --locked python ops/package.py demo
+```
+
+生成的文件位于 `output/releases/demo.tar.gz`。压缩包中的节点配置只包含运行所需的地址字段。示例地址用于验证打包流程，部署时需准备实际节点配置和服务凭据。
+
 ## 版本管理
 
-项目使用语义化版本标签。首个公开源码快照为 `v0.1.0`，与 `pyproject.toml` 中的包版本一致。后续提交使用 Conventional Commits 格式，并在发布新版本时同步更新 `pyproject.toml` 和 `CHANGELOG.md`。
+项目使用语义化版本标签。版本变更记录见 [CHANGELOG.md](CHANGELOG.md)。发布时同步更新包版本、依赖锁文件和变更说明，并为发布提交创建附注标签。

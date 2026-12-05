@@ -566,7 +566,7 @@ class AccountsTests(unittest.TestCase):
         user = self.create_user(name='Dual user')
         self.accounts.database.close()
         wss_host = 'edge.example.net'
-        xhttp_sni = 'www.apple.com'
+        xhttp_sni = 'reality.example.test'
         with patch.dict(os.environ, {
             'VPS_GUEST_HOST': wss_host,
             'VPS_GUEST_VLESS_ENABLED': '1',
@@ -673,9 +673,8 @@ class AccountsTests(unittest.TestCase):
             self.assertEqual(len(uris), 4)
             self.assertEqual([urlsplit(uri).scheme for uri in uris],
                              ['vless', 'vless', 'vless', 'hysteria2'])
-            self.assertEqual(urlsplit(uris[0]).hostname, wss_host)
-            self.assertEqual(urlsplit(uris[1]).hostname, node_host)
-            self.assertEqual(urlsplit(uris[2]).hostname, node_host)
+            endpoints = [(uri.hostname, uri.port) for uri in map(urlsplit, uris[:3])]
+            self.assertEqual(endpoints, [(wss_host, 443), (node_host, 22443), (node_host, 24443)])
             hysteria_uri = urlsplit(uris[3])
             hysteria_params = dict(parse_qsl(hysteria_uri.query))
             self.assertTrue(hysteria_uri.netloc.endswith(':28443-28452'))
