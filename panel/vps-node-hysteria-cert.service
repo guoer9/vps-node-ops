@@ -1,0 +1,18 @@
+[Unit]
+Description=Validate and publish the Hysteria TLS certificate
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-node/cert_sync.py --restart-active
+TimeoutStartSec=60s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/etc/letsencrypt/live/reality.node.example
+ReadOnlyPaths=/etc/letsencrypt/archive/reality.node.example
+ReadWritePaths=/var/lib/vps-node/tls

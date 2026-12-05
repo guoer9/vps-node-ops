@@ -1,0 +1,21 @@
+[Unit]
+Description=Restore VPS proxy routes from persistent node state
+Wants=network-pre.target network-online.target
+After=network-pre.target ufw.service
+# Versioned node and worker units already order themselves after network-online.
+Before=network-online.target vps-node-observer.service
+Before=vps-guests.service vps-hysteria.service vps-traffic.service
+ConditionPathExists=/var/lib/vps-node/state.json
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+EnvironmentFile=-/etc/vps-node/public.env
+ExecStart=/usr/local/sbin/vpsctl restore --boot
+RemainAfterExit=yes
+TimeoutStartSec=60s
+# No ExecStop: shutdown must not flush routes or conntrack under live proxies.
+
+[Install]
+WantedBy=multi-user.target

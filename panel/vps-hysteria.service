@@ -1,0 +1,22 @@
+[Unit]
+Description=Authenticated QUIC proxy for personal devices
+Wants=network-online.target vps-guests.service
+After=network-online.target vps-subscription.service vps-guests.service
+
+[Service]
+DynamicUser=yes
+LoadCredential=server.json:/etc/vps-hysteria/server.json
+LoadCredential=tls.crt:/var/lib/vps-node/tls/current/tls.crt
+LoadCredential=tls.key:/var/lib/vps-node/tls/current/tls.key
+ExecStart=/usr/local/bin/vps-hysteria server -c /run/credentials/vps-hysteria.service/server.json
+Restart=on-failure
+RestartSec=3s
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

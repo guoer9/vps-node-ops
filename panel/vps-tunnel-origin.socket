@@ -1,0 +1,10 @@
+[Unit]
+Description=Stable loopback listener for Cloudflare Tunnel
+
+[Socket]
+ListenStream=127.0.0.1:2443
+NoDelay=true
+Service=vps-tunnel-origin.service
+
+[Install]
+WantedBy=sockets.target

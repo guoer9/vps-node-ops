@@ -1,0 +1,19 @@
+[Unit]
+Description=VPS proxy traffic and presence observer
+Wants=network-online.target
+After=network-online.target vps-node-restore.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-node/observe.py
+Restart=always
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

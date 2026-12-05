@@ -1,0 +1,20 @@
+[Unit]
+Description=VPS public interface traffic and subscription statistics
+After=vnstat.service
+
+[Service]
+User=vpssub
+Group=vpssub
+Environment=TRAFFIC_INTERFACE=eth1
+Environment=TRAFFIC_QUOTA_BYTES=2000000000000
+Environment=TZ=Asia/Shanghai
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-traffic/traffic.py
+Restart=on-failure
+RestartSec=1s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

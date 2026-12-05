@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily VPS configuration and state backup
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=10min
+Unit=vps-node-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Back up VPS SQLite, configuration, and release state
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-node/backup.py
+TimeoutStartSec=10min
+NoNewPrivileges=yes
+PrivateTmp=yes

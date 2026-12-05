@@ -1,0 +1,30 @@
+[Unit]
+Description=Cloudflare Tunnel connector for the WSS proxy origin
+Wants=network-online.target
+After=network-online.target vps-node-restore.service vps-tunnel-origin.socket
+ConditionPathExists=/etc/cloudflared/tunnel-token
+ConditionPathExists=/etc/vps-node/tunnel-origin-enabled
+
+[Service]
+Type=notify
+User=cloudflared
+Group=cloudflared
+LoadCredential=tunnel-token:/etc/cloudflared/tunnel-token
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate run --token-file=%d/tunnel-token
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

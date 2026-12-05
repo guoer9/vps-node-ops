@@ -1,0 +1,49 @@
+@software_page {
+    method GET HEAD
+    path /apps /apps/
+}
+handle @software_page {
+    header {
+        Cache-Control "public, max-age=300"
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        X-Robots-Tag "noindex, nofollow"
+        Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'unsafe-inline'"
+    }
+    root * /var/lib/vps-subscription/software/site
+    rewrite * /index.html
+    file_server
+}
+
+@software_tutorial {
+    method GET HEAD
+    path /apps/tutorial /apps/tutorial.html
+}
+handle @software_tutorial {
+    header {
+        Cache-Control "public, max-age=300"
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        X-Robots-Tag "noindex, nofollow"
+        Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'unsafe-inline'"
+    }
+    root * /var/lib/vps-subscription/software/site
+    rewrite * /tutorial.html
+    file_server
+}
+
+@software_download {
+    method GET HEAD
+    path /downloads/*
+}
+handle @software_download {
+    header {
+        Cache-Control "public, max-age=3600"
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        X-Robots-Tag "noindex, nofollow"
+        Content-Disposition "attachment"
+    }
+    root * /var/lib/vps-subscription/software
+    file_server
+}

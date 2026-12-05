@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>小果的美区原味 IP · 客户端中心</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #202723; background: #f4f6f1; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 54rem); margin: 0 auto; padding: clamp(2.4rem, 8vw, 5rem) 0 3rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3.15rem); line-height: 1.12; }
+    h2 { margin-bottom: .8rem; font-size: 1.3rem; }
+    h3 { font-size: 1rem; }
+    .eyebrow, .muted, small { color: #515e56; }
+    .eyebrow { margin-bottom: .55rem; font-size: .84rem; font-weight: 700; letter-spacing: .08em; }
+    header p { margin-top: .65rem; color: #515e56; }
+    header nav { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.2rem; }
+    header a, a { color: #215849; }
+    article { margin-top: 1rem; padding: clamp(1.1rem, 3vw, 1.65rem); background: #fbfcf8; border: 1px solid #d9e0d8; border-radius: .65rem; }
+    .status { margin-top: 1.2rem; padding: .7rem .85rem; color: #215849; background: #e9f1e9; border-left: .25rem solid #215849; font-size: .88rem; overflow-wrap: anywhere; }
+    .download-list { display: grid; gap: .55rem; padding: 0; margin: 0; list-style: none; }
+    .download-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-top: 1px solid #d9e0d8; }
+    .download-row:first-child { border-top: 0; }
+    .download-row strong, .download-row small { display: block; overflow-wrap: anywhere; }
+    .download-row small { margin-top: .18rem; font: .73rem/1.45 "IBM Plex Mono", ui-monospace, monospace; }
+    .download { flex: 0 0 auto; padding: .45rem .8rem; border: 1px solid #215849; border-radius: .4rem; color: #215849; font-weight: 700; text-decoration: none; }
+    .download:hover { color: #fff; background: #215849; }
+    .empty { padding: .8rem 0; color: #824235; }
+    .steps { display: grid; gap: .85rem; padding-left: 1.2rem; }
+    .steps li { padding-left: .2rem; }
+    .note { margin-top: .85rem; padding: .7rem .85rem; color: #515e56; background: #f4f6f1; font-size: .88rem; }
+    footer { margin-top: 1.4rem; color: #515e56; font-size: .82rem; }
+    @media (max-width: 520px) { .download-row { align-items: flex-start; } .download { padding-inline: .65rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">XIAOGU · US EXIT</p>
+      <h1>小果的美区原味 IP</h1>
+      <p>客户端获取、订阅导入和日常使用说明</p>
+      <nav><a href="/apps/tutorial.html">打开完整教程</a></nav>
+    </header>
+    <p class="status" role="status">@@STATUS@@</p>
+    <article>
+      <h2>Clash Verge Rev</h2>
+      <p class="muted">Windows、macOS 和 Linux 安装包来自官方 Releases，下载到本站后再提供给设备。</p>
+      <ul class="download-list">@@VERGE_ROWS@@</ul>
+    </article>
+    <article>
+      <h2>Android</h2>
+      <p class="muted">Clash Meta for Android，优先选择 ARM64，无法确认架构时使用通用版。</p>
+      <ul class="download-list">@@ANDROID_ROWS@@</ul>
+    </article>
+    <article>
+      <h2>导入订阅</h2>
+      <ol class="steps">
+        <li>打开你的订阅页，点击对应的 Clash Verge 或 Shadowrocket 导入按钮。</li>
+        <li>按钮没有唤起客户端时，复制 HTTPS 订阅地址，在客户端的订阅管理中粘贴。</li>
+        <li>导入后刷新配置，选择“美国 · QUIC”出口。订阅到期后配置接口会自动停用。</li>
+      </ol>
+      <p class="note">iPhone 的 Shadowrocket 需要通过 App Store 获取。请联系小果领取对应的美区 Apple 账号和下载协助，不要把 Apple ID 密码填写到本网站。</p>
+    </article>
+    <footer>上次检查时间：@@UPDATED@@ · <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge 官方仓库</a> · <a href="https://github.com/MetaCubeX/ClashMetaForAndroid">Clash Meta 官方仓库</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh VPS client downloads every six hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

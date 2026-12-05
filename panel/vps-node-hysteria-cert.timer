@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Hysteria TLS certificate verification
+
+[Timer]
+OnCalendar=*-*-* 03:17:00
+Persistent=true
+RandomizedDelaySec=30min
+Unit=vps-node-hysteria-cert.service
+
+[Install]
+WantedBy=timers.target

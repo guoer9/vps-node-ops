@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "cloud": {
+    "provider": "Example VPS Provider",
+    "security_group_policy": "reuse-existing",
+    "security_group_id": null
+  },
+  "node": {
+    "ipv4": "192.0.2.10",
+    "ipv6": null
+  },
+  "ssh": {
+    "alias": "vps-example",
+    "port": 22,
+    "user": "root",
+    "identity_file": "~/.ssh/vps-example",
+    "host_key_alias": "vps-example",
+    "host_key_fingerprint": "SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "host_key_verified": false
+  }
+}

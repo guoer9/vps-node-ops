@@ -1,0 +1,9 @@
+[Unit]
+Description=Check the QUIC proxy certificate against the subscription certificate
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=20min
+
+[Install]
+WantedBy=timers.target

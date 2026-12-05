@@ -1,0 +1,34 @@
+[Unit]
+Description=VPS guest proxy accounts and subscriptions
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=vpsguests
+Group=vpsguests
+EnvironmentFile=/etc/vps-subscription/guests.env
+EnvironmentFile=-/etc/vps-subscription/r2.env
+EnvironmentFile=-/etc/vps-node/public.env
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-guests/guests.py
+StateDirectory=vps-guests
+StateDirectoryMode=0700
+RuntimeDirectory=vps-guests
+RuntimeDirectoryMode=0700
+Restart=on-failure
+RestartSec=2s
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

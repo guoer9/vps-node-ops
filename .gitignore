@@ -1,0 +1,15 @@
+.env
+.env.*
+vps-private/
+output/
+.playwright*/
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.superpowers/
+*.sqlite*
+*.pem
+*.key

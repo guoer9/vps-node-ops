@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply renewed VPS HTTPS certificate to the QUIC proxy
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-node/cert_sync.py

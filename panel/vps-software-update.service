@@ -1,0 +1,10 @@
+[Unit]
+Description=Update the VPS client download mirror
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Environment=SOFTWARE_ROOT=/var/lib/vps-subscription/software
+ExecStart=/usr/bin/python3 /usr/local/lib/vps-software/software_update.py
